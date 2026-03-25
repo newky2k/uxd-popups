@@ -305,9 +305,13 @@
     <Style x:Key="DefaultFloaterPopupStyle" TargetType="local:FloaterPopup" BasedOn="{ StaticResource PopupBaseStyle }">
         <Setter Property="IconText" Value="{ DynamicResource UXDPopupsCheckCircleIconButton }" />
         <Setter Property="IconColor" Value="{DynamicResource PrimaryColor}" />
+        <Setter Property="IconFontFamily" Value="{DynamicResource IconsFontFamily}" />
+        <Setter Property="IconFontSize" Value="{OnIdiom Phone=20, Tablet=26, Desktop=26}" />
         <Setter Property="BackgroundColor" Value="Transparent" />
         <Setter Property="PopupBackground" Value="{DynamicResource BackgroundTertiaryColor}" />
         <Setter Property="PopupCornerRadius" Value="{DynamicResource CornerRadiusBig}" />
+        <Setter Property="TitleStyle" Value="{DynamicResource TitleStyle}" />
+        <Setter Property="TextStyle" Value="{DynamicResource MainSubTitleStyle}" />
         <Setter Property="ControlTemplate">
             <ControlTemplate>
                 <!-- Content -->
@@ -335,10 +339,10 @@
                         IsVisible="{Binding IconText, Source={RelativeSource TemplatedParent}, Converter={StaticResource IsNotEmptyStringConverter}}"
                         Text="{Binding IconText, Source={RelativeSource TemplatedParent}}"
                         TextColor="{Binding IconColor, Source={RelativeSource TemplatedParent}}"
-                        FontFamily="{DynamicResource IconsFontFamily}"
+                        FontFamily="{Binding IconFontFamily, Source={RelativeSource TemplatedParent}}"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
-                        FontSize="{OnIdiom Phone=28, Tablet=32, Desktop=32}"
+                        FontSize="{Binding IconFontSize, Source={RelativeSource TemplatedParent}}"
                         />
                     <!-- Icon default -->
                     <Grid
@@ -361,13 +365,13 @@
                         <!-- Title -->
                         <Label
                             Text="{Binding Title, Source={RelativeSource TemplatedParent}}"
-                            Style="{DynamicResource TitleStyle}"
+                            Style="{Binding TitleStyle, Source={RelativeSource TemplatedParent}}"
                             FontSize="{DynamicResource BaseFontSize}"
                             />
                         <!-- Text -->
                         <Label
                             Text="{Binding Text, Source={RelativeSource TemplatedParent}}"
-                            Style="{DynamicResource MainSubTitleStyle}"
+                            Style="{Binding TextStyle, Source={RelativeSource TemplatedParent}}"
                             />
                     </VerticalStackLayout>
                 </Grid>
@@ -989,6 +993,8 @@
     <Style x:Key="DefaultToastStyle" TargetType="local:Toast" BasedOn="{ StaticResource PopupBaseStyle }">
         <Setter Property="IconText" Value="{ DynamicResource UXDPopupsCheckCircleIconButton }" />
         <Setter Property="IconColor" Value="{DynamicResource PrimaryColor}" />
+        <Setter Property="IconFontFamily" Value="{DynamicResource IconsFontFamily}" />
+        <Setter Property="IconFontSize" Value="{OnIdiom Phone=20, Tablet=26, Desktop=26}" />
         <Setter Property="BackgroundColor" Value="Transparent" />
         <Setter Property="AppearingAnimation" Value="{uxd:FadeInPopupAnimation Duration=400 }" /> 
         <Setter Property="DisappearingAnimation" Value="{ uxd:FadeOutPopupAnimation Duration=300}" />
@@ -996,6 +1002,7 @@
         <Setter Property="PopupCornerRadius" Value="32" />
         <Setter Property="PopupBorderBrush" Value="{DynamicResource PopupBorderColor}" />
         <Setter Property="PopupBorderThickness" Value="1" />
+        <Setter Property="TitleStyle" Value="{DynamicResource TitleStyle}" />
         <Setter Property="ControlTemplate">
             <ControlTemplate>
                 <!-- Content -->
@@ -1023,10 +1030,10 @@
                         IsVisible="{Binding IconText, Source={RelativeSource TemplatedParent}, Converter={StaticResource IsNotEmptyStringConverter}}"
                         Text="{Binding IconText, Source={RelativeSource TemplatedParent}}"
                         TextColor="{Binding IconColor, Source={RelativeSource TemplatedParent}}"
-                        FontFamily="{DynamicResource IconsFontFamily}"
+                        FontFamily="{Binding IconFontFamily, Source={RelativeSource TemplatedParent}}"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
-                        FontSize="{OnIdiom Phone=20, Tablet=26, Desktop=26}"
+                        FontSize="{Binding IconFontSize, Source={RelativeSource TemplatedParent}}"
                         />
                     <!-- Icon default -->
                     <Grid
@@ -1048,7 +1055,7 @@
                     <Label
                         Grid.Column="1"
                         Text="{Binding Title, Source={RelativeSource TemplatedParent}}"
-                        Style="{DynamicResource TitleStyle}"
+                        Style="{Binding TitleStyle, Source={RelativeSource TemplatedParent}}"
                         VerticalTextAlignment="Center"
                         />
 

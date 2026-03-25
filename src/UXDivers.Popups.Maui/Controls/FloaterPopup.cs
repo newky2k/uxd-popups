@@ -35,6 +35,36 @@ public class FloaterPopup : PopupPage
         set { SetValue(IconColorProperty, value); }
     }
 
+    public static readonly BindableProperty IconFontFamilyProperty = BindableProperty.Create(
+        nameof(IconFontFamily),
+        typeof(string),
+        typeof(FloaterPopup),
+        null);
+
+    /// <summary>
+    /// Gets or sets the font family for the toast icon
+    /// </summary>
+    public string IconFontFamily
+    {
+        get { return (string)GetValue(IconFontFamilyProperty); }
+        set { SetValue(IconFontFamilyProperty, value); }
+    }
+
+    public static readonly BindableProperty IconFontSizeProperty = BindableProperty.Create(
+        nameof(IconFontSize),
+        typeof(double),
+        typeof(FloaterPopup),
+        20);
+
+    /// <summary>
+    /// Gets or sets the font size for the toast icon
+    /// </summary>
+    public double IconFontSize
+    {
+        get { return (double)GetValue(IconFontSizeProperty); }
+        set { SetValue(IconFontSizeProperty, value); }
+    }
+
     public static readonly BindableProperty TitleProperty = BindableProperty.Create(
         nameof(Title),
         typeof(string),
@@ -50,6 +80,27 @@ public class FloaterPopup : PopupPage
         set { SetValue(TitleProperty, value); }
     }
 
+    public static readonly BindableProperty TitleStyleProperty = BindableProperty.Create(
+        nameof(TitleStyle),
+        typeof(string),
+        typeof(FloaterPopup),
+        null);
+
+    /// <summary>
+    /// Gets or sets the title style property
+    /// </summary>
+    public Style? TitleStyle
+    {
+        get
+        {
+            return (Style)GetValue(TitleStyleProperty);
+        }
+        set
+        {
+            SetValue(TitleStyleProperty, value);
+        }
+    }
+
     public static readonly BindableProperty TextProperty = BindableProperty.Create(
         nameof(Text),
         typeof(string),
@@ -63,6 +114,27 @@ public class FloaterPopup : PopupPage
     {
         get { return (string)GetValue(TextProperty); }
         set { SetValue(TextProperty, value); }
+    }
+
+    public static readonly BindableProperty TextStyleProperty = BindableProperty.Create(
+        nameof(TextStyle),
+        typeof(string),
+        typeof(FloaterPopup),
+        null);
+
+    /// <summary>
+    /// Gets or sets the text style property
+    /// </summary>
+    public Style? TextStyle
+    {
+        get
+        {
+            return (Style)GetValue(TextStyleProperty);
+        }
+        set
+        {
+            SetValue(TextStyleProperty, value);
+        }
     }
 
     public static readonly BindableProperty VerticalPositionProperty = BindableProperty.Create(

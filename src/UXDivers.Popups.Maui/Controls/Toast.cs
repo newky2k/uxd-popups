@@ -35,6 +35,36 @@ public class Toast : PopupPage
         set { SetValue(IconColorProperty, value); }
     }
 
+    public static readonly BindableProperty IconFontFamilyProperty = BindableProperty.Create(
+        nameof(IconFontFamily),
+        typeof(string),
+        typeof(Toast),
+        null);
+
+    /// <summary>
+    /// Gets or sets the font family for the toast icon
+    /// </summary>
+    public string IconFontFamily
+    {
+        get { return (string)GetValue(IconFontFamilyProperty); }
+        set { SetValue(IconFontFamilyProperty, value); }
+    }
+
+    public static readonly BindableProperty IconFontSizeProperty = BindableProperty.Create(
+        nameof(IconFontSize),
+        typeof(double),
+        typeof(Toast),
+        20);
+
+    /// <summary>
+    /// Gets or sets the font size for the toast icon
+    /// </summary>
+    public double IconFontSize
+    {
+        get { return (double)GetValue(IconFontSizeProperty); }
+        set { SetValue(IconFontSizeProperty, value); }
+    }
+
     public static readonly BindableProperty TitleProperty = BindableProperty.Create(
         nameof(Title),
         typeof(string),
@@ -48,6 +78,27 @@ public class Toast : PopupPage
     {
         get { return (string)GetValue(TitleProperty); }
         set { SetValue(TitleProperty, value); }
+    }
+
+    public static readonly BindableProperty TitleStyleProperty = BindableProperty.Create(
+        nameof(TitleStyle),
+        typeof(string),
+        typeof(Toast),
+        null);
+
+    /// <summary>
+    /// Gets or sets the title style property
+    /// </summary>
+    public Style? TitleStyle
+    {
+        get
+        {
+            return (Style)GetValue(TitleStyleProperty);
+        }
+        set
+        {
+            SetValue(TitleStyleProperty, value);
+        }
     }
 
     public static readonly BindableProperty VerticalPositionProperty = BindableProperty.Create(
